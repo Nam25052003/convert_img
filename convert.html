@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công cụ chuyển đổi định dạng ảnh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-lg bg-white rounded-xl shadow-lg p-6 md:p-8">
+        
+        <div class="text-center mb-8">
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-800">Chuyển đổi định dạng ảnh</h1>
+            <p class="text-gray-500 mt-2">Tải ảnh lên và chọn định dạng bạn muốn chuyển đổi.</p>
+        </div>
+
+        <!-- Vùng tải ảnh lên -->
+        <div class="mb-6">
+            <label for="image-upload" class="block text-sm font-medium text-gray-700 mb-2">Chọn ảnh:</label>
+            <input type="file" id="image-upload" accept="image/*" class="block w-full text-sm text-gray-500
+                file:mr-4 file:py-2 file:px-4
+                file:rounded-lg file:border-0
+                file:text-sm file:font-semibold
+                file:bg-violet-50 file:text-violet-700
+                hover:file:bg-violet-100
+                cursor-pointer
+            ">
+        </div>
+
+        <!-- Vùng xem trước ảnh -->
+        <div id="preview-area" class="mb-6 hidden">
+             <p class="block text-sm font-medium text-gray-700 mb-2">Ảnh gốc:</p>
+            <div id="image-preview-container" class="preview-container rounded-lg bg-gray-50 flex items-center justify-center overflow-hidden mx-auto">
+                <img id="image-preview" src="#" alt="Xem trước ảnh">
+                 <p id="preview-text" class="text-gray-400">Xem trước ảnh</p>
+            </div>
+        </div>
+
+        <!-- Tùy chọn chuyển đổi -->
+        <div class="mb-6">
+            <label for="format-select" class="block text-sm font-medium text-gray-700 mb-2">Chuyển đổi sang định dạng:</label>
+            <select id="format-select" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition">
+                <option value="png">PNG</option>
+                <option value="jpeg">JPEG</option>
+                <option value="webp">WEBP</option>
+                <option value="gif">GIF</option>
+                <option value="bmp">BMP</option>
+            </select>
+        </div>
+
+        <!-- Nút chuyển đổi -->
+        <button id="convert-btn" class="w-full bg-violet-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-violet-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-violet-500 transition-transform transform hover:scale-105 disabled:bg-gray-400 disabled:cursor-not-allowed" disabled>
+            Chuyển đổi và Tải xuống
+        </button>
+
+        <!-- Vùng kết quả -->
+        <div id="result-area" class="mt-6 text-center hidden">
+            <p class="text-lg font-semibold text-green-600 mb-2">Chuyển đổi thành công!</p>
+            <a id="download-link" class="inline-block bg-green-500 text-white font-bold py-2 px-6 rounded-lg hover:bg-green-600 transition-colors" href="#" download>Tải ảnh về</a>
+        </div>
+        
+        <!-- Thông báo lỗi -->
+        <div id="error-message" class="mt-4 text-center text-red-600 font-medium hidden"></div>
+
+    </div>
+
+</body>
+</html>
+<script src="convert.js"></script>
